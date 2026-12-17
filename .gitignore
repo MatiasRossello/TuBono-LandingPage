@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+!.env.example
+*.log
+test-results/
+playwright-report/
+
+# Material de referencia local. La landing usa los recursos de public/.
+/Assets/
