@@ -3,31 +3,28 @@ import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
   ArrowUpRight,
+  ArrowDown,
   ArrowUp,
   BadgeCheck,
   Check,
   ChevronRight,
   CirclePlay,
-  FileCheck2,
-  FileText,
-  FolderCheck,
   History,
   LockKeyhole,
   Menu,
-  MessageCircle,
-  MonitorSmartphone,
   Plus,
-  ShieldCheck,
   X,
-  Users,
-  PenLine,
   CloudUpload,
+  PenLine,
+  ChartNoAxesCombined,
 } from 'lucide-react'
 import Demo from './Demo'
+import Portal from './Portal'
 import './style.css'
 
 const links = [
   ['inicio', 'Inicio'],
+  ['panel', 'Plataforma'],
   ['como-funciona', 'Cómo funciona'],
   ['beneficios', 'Beneficios'],
   ['seguridad', 'Seguridad'],
@@ -98,7 +95,7 @@ function Header({ openDemo }: DemoAction) {
         if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false)
       }}
     >
-      <div className="topbar">
+      <div className="container topbar">
         <Logo />
         <button
           className="menu"
@@ -132,137 +129,50 @@ function Header({ openDemo }: DemoAction) {
   )
 }
 
-function Signature() {
+function Threads() {
   return (
-    <svg
-      className="signature"
-      viewBox="0 0 194 56"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path
-        pathLength="1"
-        d="M10 40C44 36 75 2 60 5 44 8 21 52 36 48c10-3 35-38 34-30S55 43 59 43c3 1 16-21 18-17s-5 18-1 15c5-3 8-12 10-10l-1 9c7-6 13-14 14-10l-1 8c26-21 43-42 32-34-11 6-32 48-24 43 6-4 16-24 18-20l-2 8 10-7c4-2-3 8 2 6 14-4 23-13 48-10M64 51c21-5 75-11 98-11"
-      />
+    <svg className="threads" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 34 }, (_, i) => (
+        <path
+          key={i}
+          d={`M-50 ${150 + i * 10} C 140 ${620 + i * 3} 340 ${260 + i * 11} 585 760 M1490 ${340 - i * 7} C 1230 ${740 - i * 13} 1130 ${225 + i * 10} 865 760`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={i % 9 === 0 ? 1.2 : 0.75}
+          opacity={0.15 + 0.6 * Math.sin((i / 34) * Math.PI)}
+        />
+      ))}
     </svg>
-  )
-}
-
-function Portrait() {
-  return (
-    <div className="portrait" aria-hidden="true">
-      <svg viewBox="0 0 620 590" fill="none" className="shape">
-        <path
-          fill="currentColor"
-          d="M20 590v-91C20 291 154 140 375 126l220-15v277c0 101-60 174-121 202Z"
-        />
-        <path
-          d="M-12 574c12-57 45-83 92-74 51 10 41 48 11 42-38-8-13-82 72-114M526 450c-16-52 54-64 73-29 34 64-94 34-22-59 16-21 40-34 63-39"
-          stroke="white"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-      </svg>
-      <img
-        className="woman"
-        src="/portada.webp"
-        width="1122"
-        height="1402"
-        alt=""
-        fetchPriority="high"
-      />
-      <svg
-        viewBox="0 0 75 76"
-        className="rays"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="6"
-        strokeLinecap="round"
-      >
-        <path d="M9 37 15 8M29 44 56 16M43 63 70 56" />
-      </svg>
-      <div className="float receipt">
-        <div className="notification">
-          <span className="box">
-            <FileText />
-          </span>
-          <div>
-            Recibo de sueldo<small>Noviembre 2026</small>
-          </div>
-        </div>
-        <Signature />
-      </div>
-      <div className="float signed notification">
-        <span className="success">
-          <Check />
-        </span>
-        <div>
-          Recibo firmado<small>Hoy, 10:32 h</small>
-        </div>
-      </div>
-    </div>
   )
 }
 
 function Hero({ openDemo }: DemoAction) {
   return (
     <section className="hero">
-      <div className="container hero-grid">
-        <div className="intro">
-          <div className="label">
-            <FileCheck2 /> Recibos de sueldo digitales
-          </div>
-          <h1>
-            Tu trabajo.
-            <br />
-            <em>Más simple.</em>
-          </h1>
-          <p>
-            Emití, firmá y guardá los recibos de sueldo de tu equipo en un solo lugar, desde cualquier
-            dispositivo.
-          </p>
-          <div className="actions">
-            <button className="btn" onClick={openDemo}>
-              Probar demo <ArrowRight />
-            </button>
-            <a href="#como-funciona" className="btn light">
-              <CirclePlay /> Cómo funciona
-            </a>
-          </div>
-        </div>
-        <Portrait />
+      <div className="backdrop">
+        <Threads />
       </div>
+      <div className="hero-copy container">
+        <h1>
+          Recibos de sueldo,
+          <br />
+          <em>del envío a la firma.</em>
+        </h1>
+        <p>
+          Centralizá la emisión, la firma y el archivo de recibos digitales sin cambiar tu sistema de
+          liquidación.
+        </p>
+        <div className="actions">
+          <button className="btn" onClick={openDemo}>
+            <CirclePlay /> Probar demo
+          </button>
+          <a className="btn secondary" href="#panel">
+            Explorar panel <ArrowDown />
+          </a>
+        </div>
+      </div>
+      <Portal />
     </section>
-  )
-}
-
-const highlights = [
-  { icon: PenLine, title: 'Firma online', copy: 'Sin imprimir papeles' },
-  { icon: ShieldCheck, title: 'Acceso seguro', copy: 'Con clave personal' },
-  { icon: MonitorSmartphone, title: 'Multidispositivo', copy: 'Celular o computadora' },
-  { icon: MessageCircle, title: 'Canal directo', copy: 'Con Recursos Humanos' },
-]
-
-function Highlights() {
-  return (
-    <div className="highlights">
-      <ul className="container">
-        {highlights.map(({ icon: Icon, title, copy }) => (
-          <li key={title}>
-            <span className="box">
-              <Icon />
-            </span>
-            <div>
-              {title}
-              <small>{copy}</small>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -282,109 +192,109 @@ const steps = [
 ]
 
 function Workflow({ openDemo }: DemoAction) {
-  const [active, setActive] = useState(0)
+  const icons = [CloudUpload, PenLine, ChartNoAxesCombined]
   return (
-    <section id="como-funciona" className="section container split">
-      <div>
-        <div className="kicker">Cómo funciona</div>
-        <h2>
-          Del recibo a la firma
-          <br /> en tres pasos.
-        </h2>
-        <div className="steps">
-          {steps.map(([title, body], i) => (
-            <div key={title} className={i === active ? 'selected' : ''}>
-              <button
-                aria-disabled={active === i}
-                aria-expanded={active === i}
-                aria-controls={'step-' + i}
-                onClick={() => setActive(i)}
-              >
+    <section id="como-funciona" className="section container workflow">
+      <div className="kicker">Cómo funciona</div>
+      <h2>Una gestión en tres pasos.</h2>
+      <div className="steps">
+        {steps.map(([title, body], i) => {
+          const Icon = icons[i]
+          return (
+            <article key={title}>
+              <div className="step-icon">
+                <Icon />
                 <span>0{i + 1}</span>
-                {title}
-              </button>
-              <p id={'step-' + i} hidden={active !== i}>
-                {body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="preview">
-        <div className="panel">
-          <div className="panel-bar">
-            <img alt="TuBono" src="/tubono.webp" />
-            <span>{active === 1 ? 'Mi portal' : 'Recursos Humanos'}</span>
-          </div>
-          <div key={active} className="panel-content">
-            <h3>{['Nueva liquidación', 'Mis recibos', 'Estado de firmas'][active]}</h3>
-            {active === 0 && (
-              <div className="upload">
-                <CloudUpload />
-                <strong>Recibos de noviembre.pdf</strong>
-                <span>24 recibos asignados</span>
               </div>
-            )}
-            {active === 1 && (
-              <div className="file">
-                <FileText />
-                <div>
-                  Noviembre 2026<small>Mensual · Pendiente de firma</small>
-                </div>
-              </div>
-            )}
-            {active === 2 && (
-              <>
-                <div className="progress" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                {['18 firmados de conformidad', '4 pendientes de firma', '2 en disconformidad'].map(
-                  (line) => (
-                    <div className="stat" key={line}>
-                      {line}
-                    </div>
-                  ),
-                )}
-              </>
-            )}
-          </div>
-          <button
-            className="btn small"
-            onClick={active === 1 ? openDemo : () => setActive(active === 0 ? 1 : 0)}
-          >
-            {['Ver como empleado', 'Abrir demo', 'Volver al inicio'][active]} <ArrowRight />
-          </button>
-        </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              {i === 1 && (
+                <button className="inline-action" onClick={openDemo}>
+                  Probar firma <ArrowRight />
+                </button>
+              )}
+              {i === 2 && (
+                <a className="inline-action" href="#panel">
+                  Ver panel <ArrowRight />
+                </a>
+              )}
+              {i === 0 && (
+                <a
+                  className="inline-action"
+                  href="#integracion"
+                  onClick={() => {
+                    const detail = document.querySelector<HTMLDetailsElement>('#integracion')
+                    if (detail) detail.open = true
+                  }}
+                >
+                  Opciones de carga <ArrowRight />
+                </a>
+              )}
+            </article>
+          )
+        })}
       </div>
     </section>
   )
 }
 
-function Benefits() {
+const audiences = [
+  {
+    name: 'Recursos Humanos',
+    title: 'Visibilidad sobre cada liquidación.',
+    benefits: [
+      'Emití recibos por empleado, grupo o período.',
+      'Identificá las firmas pendientes y revisá los motivos de disconformidad.',
+      'Respondé consultas y conservá el historial de cada conversación.',
+    ],
+  },
+  {
+    name: 'Empleados',
+    title: 'Tus recibos, donde estés.',
+    benefits: [
+      'Revisá y firmá desde el celular o la computadora.',
+      'Descargá una copia de tus recibos cuando la necesites.',
+      'Contactá a Recursos Humanos y enviá certificados desde la app.',
+    ],
+  },
+]
+
+function Benefits({ openDemo }: DemoAction) {
+  const [active, setActive] = useState(0)
   return (
     <section id="beneficios" className="section benefits">
-      <div className="container">
-        <div className="kicker">Beneficios</div>
-        <h2>Un portal para todo el equipo.</h2>
-        <div className="pair">
-          <article>
-            <Users />
-            <h3>Para Recursos Humanos</h3>
-            <p>
-              Gestioná una liquidación completa o un solo legajo. Encontrá los recibos pendientes y
-              respondé consultas con todo el historial a mano.
-            </p>
-          </article>
-          <article>
-            <FolderCheck />
-            <h3>Para cada empleado</h3>
-            <p>
-              Firmá desde donde estés, descargá recibos anteriores y enviá certificados a Recursos
-              Humanos con una foto desde el celular.
-            </p>
-          </article>
+      <div className="container split">
+        <img
+          className="team"
+          alt="Dos profesionales revisan una liquidación en la oficina"
+          src="/equipo.webp"
+          width="1254"
+          height="1254"
+          loading="lazy"
+        />
+        <div>
+          <div className="kicker">Beneficios</div>
+          <div className="switch" role="group" aria-label="Beneficios por perfil">
+            {audiences.map(({ name }, i) => (
+              <button key={name} aria-pressed={active === i} onClick={() => setActive(i)}>
+                {name}
+              </button>
+            ))}
+          </div>
+          <div aria-live="polite">
+            <h2>{audiences[active].title}</h2>
+            <ul>
+              {audiences[active].benefits.map((item) => (
+                <li key={item}>
+                  <Check />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button className="btn" onClick={active ? openDemo : () => setActive(1)}>
+            {active ? 'Abrir demo' : 'Ver como empleado'} <ArrowRight />
+          </button>
         </div>
       </div>
     </section>
@@ -440,8 +350,8 @@ function Details() {
           <div>
             <div className="kicker">Seguridad</div>
             <h2>
-              Tu información,
-              <br /> <em>bien cuidada.</em>
+              Información segura,
+              <br /> <em>firmas trazables.</em>
             </h2>
           </div>
           <div>
@@ -464,7 +374,7 @@ function Details() {
         </h2>
         <div>
           {questions.map(([q, a]) => (
-            <details key={q} name="faq">
+            <details key={q} name="faq" id={q === questions[0][0] ? 'integracion' : undefined}>
               <summary>
                 {q}
                 <Plus />
@@ -481,44 +391,17 @@ function Details() {
 function Footer({ openDemo }: DemoAction) {
   return (
     <footer id="pie">
+      <div className="closing">
+        <Threads />
+        <div className="container">
+          <h2>Conocé la experiencia de firma.</h2>
+          <p>Revisá y firmá un recibo de ejemplo sin crear una cuenta.</p>
+          <button className="btn" onClick={openDemo}>
+            Probar demo <ArrowUpRight />
+          </button>
+        </div>
+      </div>
       <div className="container">
-        <section className="closing" aria-labelledby="demo-invite">
-          <div className="closing-copy">
-            <h2 id="demo-invite">
-              Probá TuBono <em>en acción.</em>
-            </h2>
-            <p>Revisá un recibo de ejemplo y simulá la firma sin crear una cuenta.</p>
-            <button className="btn light" onClick={openDemo}>
-              Probar demo <ArrowRight />
-            </button>
-          </div>
-          <div className="closing-art" aria-hidden="true">
-            <svg viewBox="0 0 490 340" fill="none">
-              <path
-                fill="var(--coral)"
-                d="M25 340C25 151 139 66 316 66h174v119c0 98-80 155-180 155Z"
-              />
-              <path
-                d="M-24 302c16-55 82-104 121-82 36 21 9 56-19 31-31-28 12-108 104-100m147 61c41-34 112-21 120-55 5-25-48-7-31 25 19 36 75-6 97-61"
-                stroke="white"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-            </svg>
-            <div className="paper">
-              <FileText />
-              <div className="paper-lines">
-                <i />
-                <i />
-                <i />
-              </div>
-              <Signature />
-              <span className="success">
-                <Check />
-              </span>
-            </div>
-          </div>
-        </section>
         <div className="footer-main">
           <div className="footer-brand">
             <Logo />
@@ -546,15 +429,27 @@ function Footer({ openDemo }: DemoAction) {
 function App() {
   const [demo, setDemo] = useState(false)
   const openDemo = () => setDemo(true)
+
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (target instanceof HTMLDetailsElement) target.open = true
+    target?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
+      <svg className="filters" width="0" height="0" aria-hidden="true">
+        <filter id="negative" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  -1 1 0 0 1  -1 0 1 0 1  0 -1.8 0 1.74 0" />
+        </filter>
+      </svg>
       <div id="inicio" />
       <Header openDemo={openDemo} />
       <main>
         <Hero openDemo={openDemo} />
-        <Highlights />
+
         <Workflow openDemo={openDemo} />
-        <Benefits />
+        <Benefits openDemo={openDemo} />
         <Details />
       </main>
       <Footer openDemo={openDemo} />
